@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){function g(){if(location.hash==='#tiktok')location.replace('/resultados-tiktok.html'+location.search);}g();addEventListener('hashchange',g);})();</script>
+<title>Resultados en vivo</title>
+<style>
+:root{--red:#e0122b;--blue:#1565c0;--navy:#0b2f6b}
+*{box-sizing:border-box}body{margin:0;background:#0a1a33;color:#fff;font-family:system-ui,"Segoe UI",sans-serif;padding:16px}
+h1{margin:0 0 4px;font-size:20px}#st{opacity:.7;font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;max-width:900px;margin:0 auto}
+.c{border-radius:16px;overflow:hidden;background:#12294d}.c .h{padding:10px 16px;font-weight:800;display:flex;justify-content:space-between}
+.red .h{background:var(--red)}.blue .h{background:var(--blue)}.solo .h{background:var(--navy)}
+.big{font-size:84px;font-weight:800;text-align:center;line-height:1.1;padding:10px 0;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}td{padding:7px 16px;border-top:1px solid #ffffff1f}td:last-child{text-align:right;font-weight:700}
+.chips{padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;padding:4px 8px;border-radius:99px;background:#ffffff1a;opacity:.55}.chip.on{background:#ffb300;color:#000;opacity:1;font-weight:700}
+.lead{background:#ffeb3b;color:#000;border-radius:6px;padding:1px 8px;font-size:12px}
+h2{max-width:900px;margin:22px auto 8px;font-size:15px;opacity:.8}.hist{max-width:900px;margin:0 auto}.hist div{padding:8px 12px;background:#12294d;border-radius:8px;margin-bottom:6px}
+
+@media(max-width:640px){
+  body{padding:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  h1{font-size:18px}.big{font-size:68px}.grid{gap:10px}td{padding:8px 12px}.c .h{font-size:14px;gap:8px;flex-wrap:wrap}
+}
+
+.sb{max-width:1100px;margin:0 auto 16px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 6px 24px #0006;font-family:Roboto,system-ui,sans-serif}
+.sb-top{display:flex;align-items:stretch;height:clamp(38px,5.6vw,60px)}
+.sb-top .bx{background:#fff;color:#000;font-weight:900;font-style:italic;display:flex;align-items:center;padding:0 clamp(8px,2vw,20px);font-size:clamp(12px,2.3vw,24px);white-space:nowrap}
+.sb-top .t{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:clamp(12px,2.2vw,24px);padding:0 8px}
+.sb-main{display:grid;height:clamp(96px,15vw,170px);grid-template-columns:1.5fr 1fr .9fr .9fr .9fr 1fr 1.5fr;grid-template-areas:"rp rt rs ck bs bt bp"}
+.sb-main.solo{grid-template-columns:1.5fr 1fr 1fr 1fr;grid-template-areas:"rp rt rs ck"}
+.sb-main>*{min-width:0}
+.pg{display:flex;align-items:center;justify-content:space-evenly;gap:6px;color:#fff;font-weight:800;font-size:clamp(14px,3vw,34px)}
+.pg.r{background:#7a0a16}.pg.b{background:#0b4a7a}.pg.n{background:#0b2f6b}
+.hp{display:flex;align-items:center;gap:6px;padding-left:8px;border-radius:4px}.hp .n{background:#fff;color:#000;padding:2px 10px}.hp .of{padding-right:8px}
+.hp.r,.lk.r{background:#e0122b}.hp.b,.lk.b{background:#1565c0}.hp.n,.lk.n{background:#2a55a0}
+.lk{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:4px;line-height:1.1}
+.tm{background:#fff;color:#000;display:flex;flex-direction:column}
+.tm div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,1vw,12px);padding:0 clamp(6px,1.4vw,16px);border-top:1px solid #ccc;font-weight:700;font-size:clamp(14px,3vw,36px)}
+.tm div:first-child{border-top:0}.tm.rt div{justify-content:flex-start}
+.tm img{width:clamp(18px,3.4vw,40px);height:clamp(18px,3.4vw,40px);object-fit:cover;border-radius:3px;flex:none}
+.sc{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.sc small{font-size:clamp(11px,2.2vw,26px);font-weight:700}.sc b{font-size:clamp(40px,9vw,110px);line-height:1;font-variant-numeric:tabular-nums}
+.sc.r{background:#e0122b}.sc.b{background:#1565c0}.sc.n{background:#0b2f6b}
+.ck{background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ck small{font-size:clamp(9px,1.6vw,16px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#555}
+.ck b{font-size:clamp(26px,6vw,70px);line-height:1;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+  .sb-top .bx{display:none}
+  .sb-main{height:auto;grid-template-columns:1.2fr 1fr 1.1fr 1fr 1.2fr;grid-template-areas:"rt rs ck bs bt" "rp rp . bp bp"}
+  .sb-main.solo{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"rt rs ck" "rp rp rp"}
+  .sb-main .tm,.sb-main .sc,.sb-main .ck{min-height:96px}.pg{padding:8px 4px}
+}
+</style></head><body>
+<h1 style="text-align:center" id="ev">Resultados en vivo</h1><div id="st" style="text-align:center">Conectando…</div>
+<div class="sb" id="sb" hidden></div>
+<div class="grid" id="g"></div><h2 id="hh" hidden>Rondas guardadas</h2><div class="hist" id="h"></div>
+<script src="/resultados.js"></script></body></html>

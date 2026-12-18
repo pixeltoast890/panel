@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){function g(){if(location.hash==='#tiktok')location.replace('/ganador-tiktok.html'+location.search);}g();addEventListener('hashchange',g);})();</script>
+<title>Ganador</title><link rel="stylesheet" href="/winscreen.css">
+<style>html,body{margin:0;height:100%;background:#000;display:grid;place-items:center;overflow:hidden}
+#pv{width:min(100vw,calc(100vh*1325/748))}#wait{color:#888;font:20px system-ui;position:fixed;text-align:center;padding:0 20px}
+#hint{display:none;position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;color:#9fb3cc;font:14px system-ui}
+#hint button{font:inherit;color:#fff;background:#ffffff22;border:0;border-radius:99px;padding:10px 18px;margin-top:8px}
+@media(orientation:portrait){#hint{display:block}}</style></head><body>
+<div id="pv" class="wsw" hidden></div><div id="hint">Girá el celular para verlo más grande<br><button id="fs">Pantalla completa</button></div>
+<div id="wait">Esperando pantalla de ganador…</div>
+<script src="/winscreen.js"></script>
+<script>
+let last=null;
+async function poll(){
+  try{
+    const j=await (await fetch('/api/win',{cache:'no-store'})).json();
+    if(j.data && j.id!==last){
+      last=j.id; const pv=document.getElementById('pv');
+      pv.hidden=false; document.getElementById('wait')?.remove(); renderWin(pv,j.data);
+    }
+  }catch(e){}
+  setTimeout(poll,3000);
+}
+poll();
+document.getElementById('fs').onclick=()=>{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};
+</script></body></html>

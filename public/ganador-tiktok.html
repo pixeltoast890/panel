@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ganador · TikTok</title><link rel="stylesheet" href="/winscreen-v.css">
+<style>html,body{margin:0;height:100%;background:#000;display:grid;place-items:center;overflow:hidden}
+#pv{width:min(100vw,calc(100vh*1080/1920))}#wait{color:#888;font:20px system-ui;position:fixed;text-align:center;padding:0 20px}</style></head><body>
+<div id="pv" hidden></div><div id="wait">Esperando pantalla de ganador…</div>
+<script src="/winscreen-v.js"></script>
+<script>
+const q=new URLSearchParams(location.search), TOP=q.has('top')?+q.get('top'):150;
+let last=null;
+async function poll(){
+  try{
+    const j=await (await fetch('/api/win',{cache:'no-store'})).json();
+    if(j.data && j.id!==last){
+      last=j.id; const pv=document.getElementById('pv');
+      pv.hidden=false; document.getElementById('wait')?.remove(); renderWinV(pv,j.data,{top:TOP});
+    }
+  }catch(e){}
+  setTimeout(poll,3000);
+}
+poll();
+</script></body></html>
