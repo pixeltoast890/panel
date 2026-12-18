@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Resultados en vivo</title>
+<style>
+:root{--red:#e0122b;--blue:#1565c0;--navy:#0b2f6b}
+*{box-sizing:border-box}body{margin:0;background:#0a1a33;color:#fff;font-family:system-ui,"Segoe UI",sans-serif;padding:16px}
+h1{margin:0 0 4px;font-size:20px}#st{opacity:.7;font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;max-width:900px;margin:0 auto}
+.c{border-radius:16px;overflow:hidden;background:#12294d}.c .h{padding:10px 16px;font-weight:800;display:flex;justify-content:space-between}
+.red .h{background:var(--red)}.blue .h{background:var(--blue)}.solo .h{background:var(--navy)}
+.big{font-size:84px;font-weight:800;text-align:center;line-height:1.1;padding:10px 0;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}td{padding:7px 16px;border-top:1px solid #ffffff1f}td:last-child{text-align:right;font-weight:700}
+.chips{padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;padding:4px 8px;border-radius:99px;background:#ffffff1a;opacity:.55}.chip.on{background:#ffb300;color:#000;opacity:1;font-weight:700}
+.lead{background:#ffeb3b;color:#000;border-radius:6px;padding:1px 8px;font-size:12px}
+h2{max-width:900px;margin:22px auto 8px;font-size:15px;opacity:.8}.hist{max-width:900px;margin:0 auto}.hist div{padding:8px 12px;background:#12294d;border-radius:8px;margin-bottom:6px}
+
+@media(max-width:640px){
+  body{padding:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  h1{font-size:18px}.big{font-size:68px}.grid{gap:10px}td{padding:8px 12px}.c .h{font-size:14px;gap:8px;flex-wrap:wrap}
+}
+</style></head><body>
+<h1 style="text-align:center" id="ev">Resultados en vivo</h1><div id="st" style="text-align:center">Conectando…</div>
+<div class="grid" id="g"></div><h2 id="hh" hidden>Rondas guardadas</h2><div class="hist" id="h"></div>
+<script src="/resultados.js"></script></body></html>
